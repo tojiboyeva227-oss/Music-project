@@ -1,0 +1,1218 @@
+
+:root {
+    --bg: #090711;
+    --sidebar: #100d1c;
+    --card: #171325;
+    --card-hover: #211936;
+    --text: #ffffff;
+    --muted: #9690a8;
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+    --border: rgba(255,255,255,.07);
+    --shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+body.light {
+    --bg: #f5f2fa;
+    --sidebar: #ffffff;
+    --card: #ffffff;
+    --card-hover: #eee6fa;
+    --text: #21152e;
+    --muted: #776d84;
+    --border: rgba(40,20,60,.1);
+    --shadow: 0 12px 35px rgba(40,20,60,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+}
+
+.app {
+    display: flex;
+    min-height: calc(100vh - 95px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    padding: 32px 20px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo, .mobile-logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 50px;
+}
+
+.logo span, .mobile-logo span {
+    color: var(--purple);
+}
+
+.menu-title {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(110deg, #8735d8, #5722a3);
+    color: white;
+    box-shadow: 0 5px 20px #8b35d944;
+    transform: translateX(4px);
+}
+
+.playlist-title {
+    margin-top: 40px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.premium-box {
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6d28d9, #24103e);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 35px #6d28d944;
+}
+
+.premium-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.premium-box h3 {
+    font-size: 14px;
+}
+
+.premium-box p {
+    font-size: 11px;
+    margin-top: 8px;
+    color: #d6b9fa;
+}
+
+.theme-btn {
+    width: 100%;
+    background: var(--card);
+    color: var(--text);
+    padding: 13px;
+    border-radius: 12px;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 90px;
+    padding: 20px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.search-box {
+    width: min(550px, 70%);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    height: 48px;
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.search-box button {
+    background: transparent;
+    color: var(--muted);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.profile-avatar {
+    background: linear-gradient(135deg, #9333ea, #c084fc);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+.content {
+    padding: 15px 4% 150px;
+}
+
+.hero {
+    min-height: 300px;
+    padding: 45px;
+    border-radius: 25px;
+    background: linear-gradient(110deg, #261044, #100c20 70%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-label, .small-label {
+    color: #c084fc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    margin: 18px 0;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: #c084fc;
+    text-shadow: 0 0 30px #a855f799;
+}
+
+.hero p {
+    color: #b8abc8;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.primary-btn {
+    background: linear-gradient(120deg, #a855f7, #7133c5);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 7px 25px #a855f755;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px #a855f799;
+}
+
+.hero-art {
+    width: 260px;
+    height: 260px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-right: 50px;
+}
+
+.art-circle {
+    position: absolute;
+    border: 1px solid #c084fc66;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #a855f755;
+}
+
+.circle-one {
+    width: 220px;
+    height: 220px;
+}
+
+.circle-two {
+    width: 170px;
+    height: 170px;
+    background: radial-gradient(circle, #a855f744, transparent);
+}
+
+.music-symbol {
+    font-size: 100px;
+    color: #d8b4fe;
+    text-shadow: 0 0 35px #a855f7;
+    z-index: 2;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.equalizer {
+    position: absolute;
+    bottom: 5px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.equalizer i {
+    height: 20px;
+    width: 5px;
+    background: #c084fc;
+    border-radius: 5px;
+    animation: wave .7s infinite alternate;
+}
+
+.equalizer i:nth-child(2) { animation-delay: .2s; }
+.equalizer i:nth-child(3) { animation-delay: .4s; }
+.equalizer i:nth-child(4) { animation-delay: .1s; }
+.equalizer i:nth-child(5) { animation-delay: .3s; }
+
+@keyframes wave {
+    to { height: 40px; }
+}
+
+/* SECTIONS */
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 42px 0 22px;
+}
+
+.section-heading h2, .content h2 {
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.see-all {
+    background: transparent;
+    color: #c084fc;
+}
+
+.chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.chip {
+    background: var(--card);
+    color: var(--muted);
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.chip:hover, .chip.active {
+    background: #8134c9;
+    color: white;
+}
+
+/* MUSIC CARDS */
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 18px;
+}
+
+.music-card {
+    padding: 12px;
+    border-radius: 17px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: .3s;
+    min-width: 0;
+}
+
+.music-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px #0004;
+}
+
+.cover-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.music-card:hover .cover-wrap img {
+    transform: scale(1.08);
+}
+
+.card-play {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #a855f7;
+    color: white;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .25s;
+    box-shadow: 0 0 20px #a855f7aa;
+}
+
+.music-card:hover .card-play {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.music-card h3 {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 7px;
+}
+
+.music-card p {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.card-bottom button {
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+}
+
+.card-bottom button.liked {
+    color: #f472b6;
+}
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 22px;
+}
+
+.artist-card {
+    text-align: center;
+    cursor: pointer;
+}
+
+.artist-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid transparent;
+    transition: .3s;
+}
+
+.artist-card:hover img {
+    border-color: #a855f7;
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #a855f766;
+}
+
+.artist-card h4 {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.artist-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.recommendation-heading {
+    margin-top: 50px;
+}
+
+.muted {
+    color: var(--muted);
+    margin: 12px 0 25px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.loading, .empty {
+    color: var(--muted);
+    padding: 30px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* PLAYER */
+
+.player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    background: var(--sidebar);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    padding: 10px 3%;
+    z-index: 20;
+    box-shadow: 0 -10px 40px #0003;
+}
+
+.now-playing {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.now-playing img {
+    width: 55px;
+    height: 55px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.track-info {
+    min-width: 0;
+}
+
+.track-info h4 {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-info p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.player-like {
+    color: #f472b6;
+    background: transparent;
+    font-size: 22px;
+}
+
+.player-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.player-controls button {
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.player-controls button.active {
+    color: #c084fc;
+}
+
+.player-controls .play-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: white;
+    background: #a855f7;
+    font-size: 14px;
+}
+
+.progress-area {
+    width: min(100%, 420px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.progress-area input {
+    flex: 1;
+}
+
+.volume-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+input[type="range"] {
+    accent-color: #a855f7;
+    cursor: pointer;
+}
+
+.volume-area input {
+    width: 90px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+        padding: 25px 12px;
+    }
+
+    .hero-art {
+        margin-right: 0;
+        transform: scale(.8);
+    }
+
+    .player {
+        grid-template-columns: 1fr 1.3fr;
+    }
+
+    .volume-area {
+        display: none;
+    }
+}
+
+@media(max-width: 600px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 10px 15px;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        overflow-x: auto;
+    }
+
+    .sidebar .logo,
+    .sidebar .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-btn {
+        white-space: nowrap;
+        padding: 12px;
+        margin: 0;
+        font-size: 11px;
+    }
+
+    .topbar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .mobile-logo {
+        display: block;
+        font-size: 25px;
+        margin: 0;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+    }
+
+    .profile {
+        margin-left: auto;
+    }
+
+    .content {
+        padding: 15px 17px 130px;
+    }
+
+    .hero {
+        padding: 30px 22px;
+        min-height: 250px;
+    }
+
+    .hero-art {
+        position: absolute;
+        right: -100px;
+        opacity: .4;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .music-card {
+        padding: 9px;
+    }
+
+    .player {
+        height: 82px;
+        grid-template-columns: 1fr auto;
+        padding: 8px 12px;
+    }
+
+    .player-center {
+        gap: 5px;
+    }
+
+    .player-controls {
+        gap: 12px;
+    }
+
+    .player-controls button {
+        font-size: 12px;
+    }
+
+    .player-controls .play-btn {
+        width: 35px;
+        height: 35px;
+    }
+
+    .progress-area {
+        display: none;
+    }
+
+    .now-playing img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .player-like {
+        display: none;
+    }
+}
+
+:root {
+    --bg: #090711;
+    --sidebar: #100d1c;
+    --card: #171325;
+    --card-hover: #241a35;
+    --text: #ffffff;
+    --muted: #9690a8;
+    --purple: #a855f7;
+    --border: rgba(255,255,255,.08);
+}
+
+body.light {
+    --bg: #f5f2fa;
+    --sidebar: #ffffff;
+    --card: #ffffff;
+    --card-hover: #eee6fa;
+    --text: #21152e;
+    --muted: #776d84;
+    --purple: #8735d8;
+    --border: rgba(40,20,60,.12);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s ease, color .3s ease;
+}
+
+.sidebar,
+.player,
+.music-card,
+.search-box,
+.theme-btn {
+    transition: background .3s ease, color .3s ease;
+}
+
+.sidebar,
+.player {
+    background: var(--sidebar);
+}
+
+.music-card,
+.search-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.music-card:hover {
+    background: var(--card-hover);
+}
+
+.theme-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    background: var(--purple);
+    color: white;
+    transform: translateY(-2px);
+}
+
+body.light .hero {
+    background: linear-gradient(120deg, #e8d5ff, #f4edff);
+}
+
+body.light .hero p {
+    color: #675477;
+}
+
+body.light .hero h1 {
+    color: #28143e;
+}
+
+body.light .nav-btn {
+    color: var(--muted);
+}
+
+body.light .nav-btn.active {
+    color: white;
+}
+
+/* =================================
+   RESPONSIVE DESIGN - VIBE MUSIC
+================================= */
+
+/* NOTEBOOK */
+@media screen and (max-width: 1200px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .content {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hero-art {
+        transform: scale(.85);
+        margin-right: 10px;
+    }
+
+}
+
+/* TABLET */
+@media screen and (max-width: 992px) {
+
+    .sidebar {
+        width: 180px;
+        padding: 25px 12px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-btn {
+        font-size: 12px;
+        padding: 13px 10px;
+    }
+
+    .premium-box {
+        padding: 14px;
+    }
+
+    .content {
+        padding: 15px 20px 140px;
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .artist-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hero {
+        min-height: 260px;
+        padding: 30px;
+    }
+
+    .hero-art {
+        transform: scale(.7);
+        margin-right: -20px;
+    }
+
+    .player {
+        grid-template-columns: 1fr 1.5fr;
+    }
+
+    .volume-area {
+        display: none;
+    }
+
+}
+
+/* KICHIK TABLET */
+@media screen and (max-width: 768px) {
+
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+    }
+
+    .sidebar .logo,
+    .sidebar .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 12px;
+        margin: 0;
+        font-size: 11px;
+    }
+
+    .topbar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .search-box {
+        width: 100%;
+        order: 3;
+    }
+
+    .profile {
+        margin-left: auto;
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hero-art {
+        opacity: .4;
+        position: absolute;
+        right: -50px;
+    }
+
+    .player {
+        height: 85px;
+        grid-template-columns: 1fr auto;
+        padding: 10px 15px;
+    }
+
+    .player-center {
+        gap: 5px;
+    }
+
+    .progress-area {
+        display: none;
+    }
+
+}
+
+/* TELEFON */
+@media screen and (max-width: 576px) {
+
+    .content {
+        padding: 15px 13px 115px;
+    }
+
+    .topbar {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .mobile-logo {
+        display: block;
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .profile-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .profile span {
+        font-size: 10px;
+    }
+
+    .search-box {
+        height: 45px;
+    }
+
+    .search-box input {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 230px;
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 11px;
+        max-width: 210px;
+    }
+
+    .hero-art {
+        right: -125px;
+        transform: scale(.8);
+    }
+
+    .primary-btn {
+        padding: 12px 17px;
+        font-size: 11px;
+    }
+
+    .section-heading {
+        margin: 30px 0 17px;
+    }
+
+    .section-heading h2,
+    .content h2 {
+        font-size: 19px;
+    }
+
+    .chips {
+        gap: 7px;
+    }
+
+    .chip {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .music-card {
+        padding: 9px;
+        border-radius: 13px;
+    }
+
+    .music-card h3 {
+        font-size: 11px;
+    }
+
+    .music-card p {
+        font-size: 10px;
+    }
+
+    .card-play {
+        opacity: 1;
+        transform: none;
+        width: 35px;
+        height: 35px;
+    }
+
+    .artist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .artist-card h4 {
+        font-size: 10px;
+    }
+
+    .artist-card p {
+        font-size: 9px;
+    }
+
+    .player {
+        height: 78px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 8px 10px;
+    }
+
+    .now-playing {
+        gap: 8px;
+    }
+
+    .now-playing img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .track-info h4 {
+        font-size: 10px;
+        max-width: 120px;
+    }
+
+    .track-info p {
+        font-size: 9px;
+    }
+
+    .player-controls {
+        gap: 9px;
+    }
+
+    .player-controls button {
+        font-size: 11px;
+    }
+
+    .player-controls .play-btn {
+        width: 33px;
+        height: 33px;
+    }
+
+    .volume-area {
+        display: none;
+    }
+
+}
+
+/* JUDA KICHIK TELEFON */
+@media screen and (max-width: 380px) {
+
+    .nav-btn {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .music-grid {
+        gap: 8px;
+    }
+
+    .music-card {
+        padding: 7px;
+    }
+
+    .player-controls {
+        gap: 6px;
+    }
+
+    .player-controls button {
+        font-size: 10px;
+    }
+
+    .track-info h4 {
+        max-width: 90px;
+    }
+
+}

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBE MUSIC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">VIBE<span>.</span></div>
+
+        <div class="menu-title">MENU</div>
+
+        <button class="nav-btn active" data-page="home">
+            🏠 Home
+        </button>
+
+        <button class="nav-btn" data-page="search">
+            🔍 Search
+        </button>
+
+        <button class="nav-btn" data-page="favorites">
+            ❤️ Favorites
+        </button>
+
+        <button class="nav-btn" data-page="recent">
+            🕘 Recently Played
+        </button>
+
+        <div class="menu-title playlist-title">YOUR MUSIC</div>
+
+        <button class="nav-btn" id="showQueue">
+            🎵 Playing Queue
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="premium-box">
+                <div class="premium-icon">✦</div>
+                <h3>VIBE PREMIUM</h3>
+                <p>Your music. Your mood.</p>
+            </div>
+
+            <button id="themeToggle" class="theme-btn">
+                ☀️ Light Mode
+            </button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="mobile-logo">VIBE<span>.</span></div>
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Qo'shiq, artist yoki albom qidirish..."
+                >
+                <button id="clearSearch">✕</button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">V</div>
+                <span>Listener</span>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <section id="homePage">
+
+                <div class="hero">
+                    <div class="hero-content">
+                        <span class="hero-label">✦ YOUR MUSIC WORLD</span>
+                        <h1>Feel the <span>VIBE.</span></h1>
+                        <p>Discover music that matches your mood.</p>
+                        <button id="exploreBtn" class="primary-btn">
+                            Explore Music →
+                        </button>
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="art-circle circle-one"></div>
+                        <div class="art-circle circle-two"></div>
+                        <div class="music-symbol">♫</div>
+                        <div class="equalizer">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="small-label">DISCOVER</span>
+                        <h2>Popular Tracks</h2>
+                    </div>
+                    <button class="see-all" id="seeAll">See all →</button>
+                </div>
+
+                <div class="chips">
+                    <button class="chip active" data-term="The Weeknd">Popular</button>
+                    <button class="chip" data-term="Taylor Swift">Pop</button>
+                    <button class="chip" data-term="Drake">Hip-Hop</button>
+                    <button class="chip" data-term="Imagine Dragons">Rock</button>
+                    <button class="chip" data-term="Billie Eilish">Chill</button>
+                    <button class="chip" data-term="Eminem">Rap</button>
+                </div>
+
+                <div id="popularTracks" class="music-grid">
+                    <div class="loading">Loading music...</div>
+                </div>
+
+                <div class="section-heading recommendation-heading">
+                    <div>
+                        <span class="small-label">MADE FOR YOU</span>
+                        <h2>Recommended Artists</h2>
+                    </div>
+                </div>
+
+                <div id="artistList" class="artist-grid"></div>
+
+            </section>
+
+            <section id="searchPage" class="hidden">
+                <span class="small-label">EXPLORE</span>
+                <h2>Search Music</h2>
+                <p class="muted">O'zing yoqtirgan musiqani qidir.</p>
+                <div id="searchResults" class="music-grid"></div>
+            </section>
+
+            <section id="favoritesPage" class="hidden">
+                <span class="small-label">YOUR COLLECTION</span>
+                <h2>❤️ Your Favorites</h2>
+                <div id="favoriteTracks" class="music-grid"></div>
+            </section>
+
+            <section id="recentPage" class="hidden">
+                <span class="small-label">HISTORY</span>
+                <h2>Recently Played</h2>
+                <div id="recentTracks" class="music-grid"></div>
+            </section>
+
+            <section id="queuePage" class="hidden">
+                <span class="small-label">UP NEXT</span>
+                <h2>Playing Queue</h2>
+                <div id="queueTracks" class="music-grid"></div>
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer class="player">
+
+    <div class="now-playing">
+        <img id="currentCover"
+             src="https://placehold.co/100x100/211536/ffffff?text=VIBE"
+             alt="Album cover">
+
+        <div class="track-info">
+            <h4 id="currentTitle">Choose a song</h4>
+            <p id="currentArtist">VIBE MUSIC</p>
+        </div>
+
+        <button id="likeCurrent" class="player-like">♡</button>
+    </div>
+
+    <div class="player-center">
+
+        <div class="player-controls">
+            <button id="shuffleBtn" title="Shuffle">🔀</button>
+            <button id="prevBtn" title="Previous">⏮</button>
+            <button id="playBtn" class="play-btn" title="Play">▶</button>
+            <button id="nextBtn" title="Next">⏭</button>
+            <button id="repeatBtn" title="Repeat">🔁</button>
+        </div>
+
+        <div class="progress-area">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="progress" min="0" max="100" value="0">
+            <span id="duration">0:30</span>
+        </div>
+
+    </div>
+
+    <div class="volume-area">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+    </div>
+
+</footer>
+
+<audio id="audio"></audio>
+
+<button id="themeToggle" class="theme-btn">
+    <span id="themeIcon">☀️</span>
+    <span id="themeText">Light Mode</span>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
